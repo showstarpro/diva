@@ -192,7 +192,7 @@ def main():
 def benchmark_model(base_model, model, benchmark_dir, device = "cpu"):
 
     _, preprocess = load(base_model, device=device)
-    image_dir = os.path.join(benchmark_dir, 'MLLM_VLM_Images')
+    image_dir = os.path.join(benchmark_dir, 'MLLM_VLM Images')
     csv_file = os.path.join(benchmark_dir, 'Questions.csv')
 
     csv_outfile = open('Prediction_Results_OpenAICLIP', 'w', newline='')

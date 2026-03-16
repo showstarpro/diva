@@ -2,6 +2,10 @@
 
 set -x
 
+export CUDA_VISIBLE_DEVICES=0,1,2,3
+export WANDB_MODE=offline 
+export WANDB_DIR=/lpai/output/models/wandb_logs 
+
 export TORCH_DISTRIBUTED_DEBUG=INFO
 export NCCL_DEBUG=INFO
 export OMP_NUM_THREADS=4
@@ -11,20 +15,20 @@ MASTER_PORT=12345
 
 run_name=DIVA_for_OpenAICLIP
 num_steps=4600
-python -m torch.distributed.launch --nproc_per_node=8 --nnodes=1 --node_rank=0 \
-	--master_addr=${MASTER_ADDR} --master_port=${MASTER_PORT} --use_env \
+torchrun --nproc_per_node=4 --nnodes=1 --node_rank=0 \
+	--master_addr=${MASTER_ADDR} --master_port=${MASTER_PORT} \
     run_DIVA_with_OpenAICLIP.py \
     --clip_image_size 224 \
     --visual_pattern None \
     --train_steps 2 \
     --image_size 512 \
     --fixed_image_size False \
-    --dataset_path dataset/cc3m/\*.tar \
+    --dataset_path /lpai/volumes/so-volume-bd-ga/lhp/code/DIVA/dataset/cc3m/cc3m-train-\*.tar \
     --output_dir ./outputs/$run_name \
     --remove_unused_columns False \
     --do_train \
     --ddp_find_unused_parameters True \
-    --dataloader_num_workers 8 \
+    --dataloader_num_workers 16 \
     --learning_rate 1e-4 \
     --bf16 True \
     --tf32 True \

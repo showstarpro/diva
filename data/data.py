@@ -41,7 +41,8 @@ def get_cc3m_wds_dataset_and_collator(data_args, model_args):
     train_processor = image_transform(img_size, is_train=True)
     val_processor = image_transform(img_size, is_train=False)
 
-    data = load_dataset("webdataset", data_dir=data_args.dataset_path, split="train", streaming=True)
+    # data = load_dataset("webdataset", data_dir=data_args.dataset_path, split="train", streaming=True)
+    data = load_dataset("webdataset", data_files=data_args.dataset_path, streaming=True)["train"]
     data = data.shuffle(buffer_size=2_000, seed=data_args.seed)
 
     def decode(sample, img_processor):
@@ -62,7 +63,8 @@ def get_wds_dataset_and_collator(data_args, model_args):
     img_size = model_args.image_size
 
     train_processor = image_transform(img_size, is_train=True) if model_args.fixed_image_size else image_transform
-    data = load_dataset("webdataset", data_dir=data_args.dataset_path, split="train", streaming=True)
+    # data = load_dataset("webdataset", data_dir=data_args.dataset_path, split="train", streaming=True)
+    data = load_dataset("webdataset", data_files=data_args.dataset_path, streaming=True)["train"]
     data = data.shuffle(buffer_size=2_000, seed=data_args.seed)
 
     def decode(sample, img_processor):
